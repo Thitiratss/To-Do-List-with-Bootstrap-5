@@ -1,0 +1,70 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  background-color: #0f172a;
+
+  background-image:
+    radial-gradient(
+      at top left,
+      rgba(79, 70, 229, 0.25),
+      transparent 70%
+    ),
+    radial-gradient(
+      at top right,
+      rgba(20, 184, 166, 0.22),
+      transparent 75%
+    );
+}
+
+.btn-secondary,
+.btn-secondary:focus,
+.btn-secondary:active{
+  background-color: transparent;
+}
+
+.dropdown-menu{
+  background-color: rgba(30, 35, 40, 0.833);
+}
+
+.container{
+  width: 1200px;
+}
+
+#btn-task{
+  background: linear-gradient(90deg, #6366f1, #a855f7);
+  border: none;
+}
+
+#btn-task:hover{
+  background: linear-gradient(90deg, #818cf8, #c084fc);
+  box-shadow: 0 0 10px rgba(168, 85, 247, 0.4);
+}
+
+.custom-radio {
+    background-color: transparent;
+    color: white;
+    border: 1px solid white;
+}
+
+.btn-check:checked + label {
+    background-color: white !important;
+    color: black !important;
+    border-color: white !important;
+}
+
+.task-completed .task-text {
+    text-decoration: line-through;
+    color: #6c757d;
+}
+
+.task-item {
+    background-color: rgba(255, 255, 255, 0.05);
+    transition: all 0.2s;
+}
+
+.task-item:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}

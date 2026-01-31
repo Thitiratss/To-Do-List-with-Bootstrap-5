@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-Do List Bootstrap</title>
+    <link rel="stylesheet" href="./css/bootstrap.min.css">
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="./icons/bootstrap-icons.css">
+</head>
+
+<body data-bs-theme="dark">
+    <header class="d-flex justify-content-around">
+        <div class="mt-4">
+            <span class="border border-secondary border-opacity-25 rounded-pill bg-secondary bg-opacity-10 px-3 py-2 ">
+                <i class="bi bi-check-circle me-2"></i>Bootstrap To-Do</span>
+            <h1 class="mt-2">Your Tasks, beautifully organized</h1>
+            <p class="text-secondary">Add tasks, search, filter, and keep everything saved automatically.</p>
+        </div>
+
+        <div class="d-flex align-items-center gap-2">
+            <span id="statsDisplay" class="border border-secondary border-opacity-25 rounded-pill bg-secondary bg-opacity-10 px-3 py-2 ">
+                0 total : 0 active</span>
+            <div class="dropdown">
+                <button type="button" class="btn btn-secondary dropdown-toggle" data-bs-toggle="dropdown"
+                    aria-expanded="false">
+                    <i class="bi bi-sliders me-1"></i>Option
+                </button>
+                <ul class="dropdown-menu dropdown-menu-dark">
+                    <li><a class="dropdown-item" href="#">All</a></li>
+                    <li><a class="dropdown-item" href="#">Active</a></li>
+                    <li><a class="dropdown-item" href="#">Completed</a></li>
+                </ul>
+            </div>
+        </div>
+    </header>
+    <main>
+        <div class="bg-secondary bg-opacity-10 p-4 border border-secondary rounded-4 container">
+            <div class="row g-2 mb-3 align-items-center">
+                <div class="col-md-7">
+                    <div class="d-flex align-items-center gap-3">
+                        <i class="bi bi-plus-circle text-secondary fs-6 ps-2"></i>
+                        <input type="text" id="taskInput" class="form-control bg-transparent border-secondary text-white"
+                            placeholder="Add a task... (press Enter)" autocomplete="off">
+                    </div>
+                </div>
+                <div class="col-md-5">
+                    <div class="d-flex gap-2">
+                        <div class="dropdown flex-fill">
+                            <button id="priorityBtn" class="btn btn-secondary dropdown-toggle w-100 border-secondary text-white"
+                                data-bs-toggle="dropdown" type="button">
+                                Priority (Medium)
+                            </button>
+                            <ul class="dropdown-menu dropdown-menu-dark" id="priorityList">
+                                <li><a class="dropdown-item" href="#" data-value="Low">Low</a></li>
+                                <li><a class="dropdown-item" href="#" data-value="Medium">Medium</a></li>
+                                <li><a class="dropdown-item" href="#" data-value="High">High</a></li>
+                            </ul>
+                        </div>
+                        <button class="btn btn-gradient-purple flex-fill" id="btn-task">
+                            <i class="bi bi-plus-lg me-1"></i> Add Task
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row g-2 align-items-center mb-3">
+                <div class="col-md-7">
+                    <div class="d-flex align-items-center gap-3">
+                        <i class="bi bi-search text-secondary fs-6 ps-2"></i>
+                        <input type="text" id="search-task" class="form-control bg-transparent border-secondary text-white"
+                            placeholder="Search tasks...">
+                    </div>
+                </div>
+
+                <div class="col-md-5">
+                    <div class="btn-group w-100" role="group" id="filterGroup">
+                        <input type="radio" class="btn-check" name="filterBtn" id="filterAll" value="all" autocomplete="off" checked>
+                        <label class="btn btn-outline-secondary text-white w-100" for="filterAll">
+                            <i class="bi bi-list-ul me-1"></i> All
+                        </label>
+
+                        <input type="radio" class="btn-check" name="filterBtn" id="filterActive" value="active" autocomplete="off">
+                        <label class="btn btn-outline-secondary text-white w-100" for="filterActive">
+                            <i class="bi bi-circle me-1"></i> Active
+                        </label>
+
+                        <input type="radio" class="btn-check" name="filterBtn" id="filterCompleted" value="completed" autocomplete="off">
+                        <label class="btn btn-outline-secondary text-white w-100" for="filterCompleted">
+                            <i class="bi bi-check-circle me-1"></i> Completed
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <ul class="list-group mb-3" id="taskList"></ul>
+
+            <div id="emptyState" class="bg-secondary bg-opacity-10 p-4 border border-secondary rounded-5 mt-5 ms-1 d-flex align-items-start">
+                <i class="bi bi-emoji-smile me-4 fs-2"></i>
+                <div class="d-flex flex-column">
+                    <h6>No task found</h6>
+                    <p class="text-secondary">Add something above, or try changing the filter/search.</p>
+                </div>
+            </div>
+            
+             <div class="d-flex justify-content-end mt-2">
+                <button id="clearCompletedBtn" class="btn btn-link text-danger text-decoration-none btn-sm" style="display: none;">
+                   Clear Completed Tasks
+                </button>
+           </div>
+        </div>
+    </main>
+
+    <script src="./js/bootstrap.min.js"></script>
+    <script src="./js/bootstrap.bundle.min.js"></script>
+    <script src="./js/script.js"></script>
+</body>
+
+</html>
